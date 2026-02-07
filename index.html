@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌹 Happy Rose Day</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255,255,255,0.15);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    max-width: 90%;
+}
+
+.rose {
+    font-size: 4rem;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+#text {
+    font-size: 1.5rem;
+    margin-top: 20px;
+    min-height: 120px;
+}
+
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    from { transform: translateY(-10vh); }
+    to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="rose">🌹</div>
+    <div id="text"></div>
+</div>
+
+<script>
+const message = [
+    "Initializing feelings...",
+    "Loading love...",
+    "Compiling emotions...",
+    "",
+    "🌹 HAPPY ROSE DAY 🌹",
+    "",
+    "You are not just a part of my life,",
+    "you are my whole world ❤️",
+    "",
+    "Forever yours 💕"
+];
+
+let line = 0;
+let char = 0;
+const speed = 50;
+const textBox = document.getElementById("text");
+
+function typeEffect() {
+    if (line < message.length) {
+        if (char < message[line].length) {
+            textBox.innerHTML += message[line].charAt(char);
+            char++;
+            setTimeout(typeEffect, speed);
+        } else {
+            textBox.innerHTML += "<br>";
+            char = 0;
+            line++;
+            setTimeout(typeEffect, 400);
+        }
+    }
+}
+
+typeEffect();
+
+// floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}, 300);
+</script>
+
+</body>
+</html>
